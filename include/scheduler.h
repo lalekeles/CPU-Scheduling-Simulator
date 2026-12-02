@@ -16,5 +16,6 @@ SchedulingResult runPriority(std::vector<Process> procs);                // Kisi
 void computeMetrics(SchedulingResult &res);
 void printResult(const SchedulingResult &res);
 void printComparison(const std::vector<SchedulingResult> &results);
+void saveResultsCSV(const std::vector<SchedulingResult> &results);
 
 #endif

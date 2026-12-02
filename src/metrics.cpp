@@ -2,6 +2,8 @@
 #include <iostream>
 #include <iomanip>
 #include <algorithm>
+#include <fstream>
+#include <string>
 
 void computeMetrics(SchedulingResult &res) {
     if (res.processes.empty()) return;
@@ -71,4 +73,25 @@ void printComparison(const std::vector<SchedulingResult> &results) {
                   << std::setprecision(2) << std::setw(14) << r.avgWaiting
                   << std::setw(16) << r.avgTurnaround << std::setw(14) << r.avgResponse << "\n";
     }
+}
+
+// Karsilastirma sonuclarini results_1.csv, results_2.csv ... seklinde yeni dosyaya yazar.
+void saveResultsCSV(const std::vector<SchedulingResult> &results) {
+    int n = 1;
+    std::string name;
+    while (true) {
+        name = "results_" + std::to_string(n) + ".csv";
+        std::ifstream check(name);
+        if (!check.good()) break;
+        ++n;
+    }
+    std::ofstream out(name);
+    if (!out) { std::cout << "CSV dosyasi olusturulamadi.\n"; return; }
+    out << "Algorithm,PID,Arrival,Burst,Priority,Completion,WaitingTime,TurnaroundTime,ResponseTime\n";
+    for (const auto &r : results)
+        for (const auto &p : r.processes)
+            out << r.algorithm << ",P" << p.pid << "," << p.arrival << "," << p.burst << ","
+                << p.priority << "," << p.completion << "," << p.waiting << ","
+                << p.turnaround << "," << p.response << "\n";
+    std::cout << "\n[Bilgi] Sonuclar '" << name << "' dosyasina kaydedildi.\n";
 }

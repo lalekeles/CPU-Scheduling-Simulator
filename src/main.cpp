@@ -88,6 +88,7 @@ int main(int argc, char *argv[]) {
                                           runRoundRobin(procs, quantum), runPriority(procs) };
                 for (auto &r : rs) if (show(r)) all.push_back(r);
                 printComparison(all);
+                saveResultsCSV(all);
             }
         } else if (choice != 0) {
             std::cout << "Gecersiz secim.\n";
